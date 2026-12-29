@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Your six-month fitness and wellbeing tracker.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "6d67daa0-3bb4-4877-acc7-17ca0944aef0"
+      });
+    });
+  </script>
+  <title>My Six Months</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">PERSONAL FITNESS JOURNEY</div><h1>MY SIX MONTHS</h1></div>
+    <button class="icon-btn" id="notifyBtn" title="Enable notifications" aria-label="Enable notifications">🔔</button>
+  </header>
+
+  <main>
+    <section class="hero panel">
+      <div class="eyebrow">YOUR JOURNEY</div>
+      <div class="hero-line"><strong id="dayCount">DAY 01</strong><span id="dateRange">Dec 28, 2026 – Jun 28, 2027</span></div>
+      <div class="progress-track"><div id="journeyProgress"></div></div>
+      <div class="muted" id="daysLeft">182-day journey</div>
+    </section>
+
+    <nav class="tabs" aria-label="App sections">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="coach">Coach</button>
+      <button class="tab" data-tab="food">Meals & Water</button>
+      <button class="tab" data-tab="progress">Progress</button>
+    </nav>
+
+    <section class="view active" id="today">
+      <div class="section-head"><div><div class="eyebrow">YOUR PLAN</div><h2>Today's routine</h2></div><span class="pill" id="todayLabel">Training day</span></div>
+      <div class="grid2">
+        <article class="mini panel"><span class="emoji">🏋️</span><div class="muted">Workout</div><strong id="todayWorkout">Upper body</strong><button class="text-btn" data-go="coach">Open workout →</button></article>
+        <article class="mini panel"><span class="emoji">🥗</span><div class="muted">Meals</div><strong>Regular meals</strong><button class="text-btn" data-go="food">Track meals →</button></article>
+      </div>
+      <article class="panel checklist">
+        <div class="section-head"><h3>Daily check-in</h3><span class="muted" id="checkCount">0/5</span></div>
+        <label><input type="checkbox" class="daily-check"> I completed my planned activity</label>
+        <label><input type="checkbox" class="daily-check"> I ate regular, balanced meals</label>
+        <label><input type="checkbox" class="daily-check"> I drank water throughout the day</label>
+        <label><input type="checkbox" class="daily-check"> I took time to recover</label>
+        <label><input type="checkbox" class="daily-check"> I made time for enough sleep</label>
+      </article>
+      <article class="panel reminder-panel">
+        <div><div class="eyebrow">REMINDERS</div><h3>Keep your routine on track</h3><p class="muted">Set reminders for meals, water and your workout. Browser reminders work while this app is open; reliable alerts when it is closed need push-notification setup.</p></div>
+        <div class="reminder-row"><label>Breakfast <input type="time" id="breakfastTime" value="07:00"></label><label>Lunch <input type="time" id="lunchTime" value="13:00"></label><label>Workout <input type="time" id="workoutTime" value="17:30"></label><label>Dinner <input type="time" id="dinnerTime" value="19:00"></label></div>
+        <button class="primary" id="saveReminders">Save reminders</button>
+        <p class="small muted" id="reminderStatus">Reminders are not yet enabled.</p>
+      </article>
+    </section>
+
+    <section class="view" id="coach">
+      <div class="section-head"><div><div class="eyebrow">GUIDED SESSION</div><h2>Workout coach</h2></div><span class="pill green">Voice guidance</span></div>
+      <div class="coach-card panel">
+        <div class="exercise-art" id="exerciseArt">🏋️</div>
+        <div class="eyebrow" id="sessionName">MONDAY · UPPER BODY</div>
+        <h2 id="exerciseName">Push-ups</h2>
+        <p class="muted" id="exerciseDesc">Keep your body in a comfortable straight line. Lower with control, then press back up.</p>
+        <div class="stats"><div><span class="muted">SET</span><strong id="setNumber">1 / 2</strong></div><div><span class="muted">TARGET</span><strong id="targetReps">8–12 reps</strong></div><div><span class="muted">REST</span><strong id="restTime">60 sec</strong></div></div>
+        <div class="coach-voice"><span>🔊 VOICE COACH</span><p id="coachLine">“Ready? We'll move slowly and focus on good form. Stop if anything hurts.”</p></div>
+        <div class="timer" id="timer">00:30</div>
+        <div class="controls"><button class="secondary" id="speakBtn">▶ Hear instructions</button><button class="primary" id="startBtn">Start session</button></div>
+        <div class="controls"><button class="secondary" id="pauseBtn">Pause timer</button><button class="secondary" id="nextBtn">Next exercise →</button></div>
+        <div class="small muted" id="sessionStatus">Session not started.</div>
+      </div>
+      <article class="panel">
+        <h3>Today's exercises</h3><div id="exerciseList" class="exercise-list"></div>
+      </article>
+      <p class="small muted">Use a comfortable range of motion and manageable effort. This sample routine is general guidance, not a medical or individualized training assessment.</p>
+    </section>
+
+    <section class="view" id="food">
+      <div class="section-head"><div><div class="eyebrow">DAILY WELLBEING</div><h2>Meals & water</h2></div></div>
+      <div class="grid2">
+        <article class="panel mini"><span class="emoji">💧</span><div class="muted">Water check-ins</div><strong id="waterCount">0 logged</strong><button class="primary" id="waterBtn">Log a drink</button></article>
+        <article class="panel mini"><span class="emoji">🍽️</span><div class="muted">Meals checked</div><strong id="mealCount">0 / 4</strong><span class="small muted">A simple consistency tracker</span></article>
+      </div>
+      <article class="panel checklist">
+        <h3>Meal check-in</h3>
+        <label><input type="checkbox" class="meal-check"> Breakfast</label>
+        <label><input type="checkbox" class="meal-check"> Lunch</label>
+        <label><input type="checkbox" class="meal-check"> Dinner</label>
+        <label><input type="checkbox" class="meal-check"> Snack, if hungry</label>
+      </article>
+      <article class="panel">
+        <h3>Simple meal ideas</h3>
+        <p><strong>Breakfast:</strong> eggs, bread or oats, and fruit.</p>
+        <p><strong>Lunch:</strong> rice with fish, chicken or beans and vegetables.</p>
+        <p><strong>Dinner:</strong> cassava, rice or potatoes with a protein food and vegetables.</p>
+        <p class="small muted">Eat regularly and choose a variety of foods. No calorie targets or restrictive rules.</p>
+      </article>
+    </section>
+
+    <section class="view" id="progress">
+      <div class="section-head"><div><div class="eyebrow">YOUR RECORD</div><h2>Progress journal</h2></div></div>
+      <article class="panel">
+        <h3>Weekly reflection</h3>
+        <label class="field">What felt easier this week?<textarea id="reflection" rows="3" placeholder="Write a few notes..."></textarea></label>
+        <label class="field">How was your energy and recovery?<select id="energy"><option>Choose one</option><option>Good</option><option>Okay</option><option>Low — I need more recovery</option></select></label>
+        <button class="primary" id="saveReflection">Save reflection</button><p class="small muted" id="reflectionStatus"></p>
+      </article>
+      <article class="panel">
+        <h3>Training history</h3><p class="muted" id="history">No completed sessions recorded yet.</p>
+        <button class="secondary" id="clearData">Clear this device's saved app data</button>
+      </article>
+    </section>
+  </main>
+  <footer>MY SIX MONTHS · BUILD HEALTHY HABITS, ONE DAY AT A TIME</footer>
+  <script src="app.js"></script>
+</body>
+</html>
